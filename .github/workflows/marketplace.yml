@@ -1,0 +1,41 @@
+name: Plugin marketplace
+
+on:
+  pull_request:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate and package
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - run: python3 scripts/validate.py
+      - run: python3 scripts/package_openai.py /tmp/people-work-openai.zip
+      - run: unzip -t /tmp/people-work-openai.zip
+
+  release:
+    name: Publish the GitHub Release
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push'
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+      - name: Check that the tagged commit is on main
+        run: git merge-base --is-ancestor HEAD origin/main
+      - run: python3 scripts/validate.py
+      - run: python3 scripts/package_openai.py /tmp/people-work-openai.zip --tag "$GITHUB_REF_NAME"
+      - run: unzip -t /tmp/people-work-openai.zip
+      - name: Publish the release with the OpenAI package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" /tmp/people-work-openai.zip --verify-tag --generate-notes

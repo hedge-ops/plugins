@@ -4,7 +4,7 @@
     "name": "Hedge-Ops Software, LLC.",
     "url": "https://people-work.io"
   },
-  "description": "Connect Codex to the locally installed People Work application on macOS, Windows, or Linux.",
+  "description": "Connect your AI agent to your People Work workspace to review relationships, plan actions, and record outcomes.",
   "homepage": "https://people-work.io",
   "interface": {
     "brandColor": "#78573B",
@@ -23,11 +23,12 @@
     "developerName": "Hedge-Ops Software, LLC.",
     "displayName": "People Work",
     "logo": "./assets/people-work-icon.png",
-    "longDescription": "This plugin connects Codex to your locally installed People Work application through its MCP server. Requires the People Work app installed on your computer with Agent Mode turned on.",
+    "longDescription": "Review what is due, plan relationship actions, and record outcomes through People Work's hosted connection. Enable Agent Mode and approve the connection in People Work. Keep an eligible People Work app open and unlocked when the agent needs to access your workspace.",
     "privacyPolicyURL": "https://people-work.io/privacy/",
     "shortDescription": "Your success depends on people",
     "termsOfServiceURL": "https://people-work.io/terms/",
-    "websiteURL": "https://people-work.io"
+    "websiteURL": "https://people-work.io",
+    "supportURL": "https://people-work.io/docs/help/contact-support/"
   },
   "keywords": [
     "relationships",
@@ -39,5 +40,6 @@
   "mcpServers": "./.mcp.json",
   "name": "people-work",
   "repository": "https://github.com/hedge-ops/plugins",
-  "version": "1.0.1"
+  "version": "2.0.0",
+  "skills": "./skills/"
 }

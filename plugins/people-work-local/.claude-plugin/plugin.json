@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "author": {
+    "email": "support@people-work.io",
+    "name": "Hedge-Ops Software, LLC.",
+    "url": "https://people-work.io"
+  },
+  "description": "Connect to the People Work app installed on this computer through its local MCP server. Requires the People Work CLI and Agent Mode.",
+  "homepage": "https://people-work.io",
+  "keywords": [
+    "relationships",
+    "productivity",
+    "private",
+    "mcp"
+  ],
+  "license": "LicenseRef-People-Work-Proprietary",
+  "mcpServers": "./.mcp.json",
+  "name": "people-work-local",
+  "repository": "https://github.com/hedge-ops/plugins",
+  "version": "2.0.0",
+  "displayName": "People Work Local",
+  "icon": "./assets/people-work-icon.png"
+}
