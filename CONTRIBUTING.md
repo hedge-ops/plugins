@@ -10,6 +10,7 @@ Run these checks from the repository root. GitHub Actions runs the Python
 validation and packaging check on pull requests.
 
 ```sh
+python3 -m unittest discover -s scripts
 python3 scripts/validate.py
 claude plugin validate .
 claude plugin validate ./plugins/people-work
@@ -24,22 +25,26 @@ disposable workspace.
 
 ## Publish a release
 
-Only the two maintainers listed in the [release tag ruleset](https://github.com/hedge-ops/plugins/rules/29730469)
-can create, move, or delete `v*` tags. After checks pass on `main`, tag the
-tested commit. Use the version from the plugin manifests.
+1. Increase the version in the Codex and Claude manifests for both plugins.
+   Use the same version in all four files and update the changelog.
+2. Merge the reviewed change into `main`. GitHub Actions validates every push.
+   An unchanged version skips publication. A version increase starts a release
+   for the commit that introduced it.
+3. Open the [workflow run](https://github.com/hedge-ops/plugins/actions/workflows/marketplace.yml)
+   and check the proposed tag and commit. Either designated reviewer can
+   approve the `release` deployment, including the person who merged the PR.
 
-```sh
-git tag -a v2.0.0 -m "People Work marketplace v2.0.0"
-git push origin v2.0.0
-```
+After approval, GitHub Actions builds and checks the ZIP, creates the version
+tag, and publishes the GitHub Release with the ZIP attached. You do not need
+to push a tag. If the tag already exists, the workflow checks that it points
+to the approved commit and stops if it points elsewhere.
 
-Open the [workflow run](https://github.com/hedge-ops/plugins/actions/workflows/marketplace.yml)
-and review the tag and commit. Either designated reviewer, including the person
-who pushed the tag, can approve the `release` deployment. One approval is enough.
+The `release` environment accepts only `main`. Its deploy key pushes new tags.
+GitHub applies the [creation rule](https://github.com/hedge-ops/plugins/rules/29732412)
+to all write deploy keys, so keep the release key as the only one. Only the
+two maintainers can [move or delete release tags](https://github.com/hedge-ops/plugins/rules/29730469).
 
-After approval, GitHub Actions validates the commit, builds the OpenAI ZIP, and attaches
-it to the corresponding GitHub Release. To build and inspect the same package
-from a clean checkout at the tag, run these commands.
+To inspect the package locally, use the matching tag for your checkout.
 
 ```sh
 python3 scripts/package_openai.py /tmp/people-work-openai.zip --tag v2.0.0
