@@ -24,15 +24,20 @@ disposable workspace.
 
 ## Publish a release
 
-After the checks pass and the change is on `main`, tag the tested commit and
-push the tag. The tag must match the manifest versions.
+Only the two maintainers listed in the [release tag ruleset](https://github.com/hedge-ops/plugins/rules/29730469)
+can create, move, or delete `v*` tags. After checks pass on `main`, tag the
+tested commit. Use the version from the plugin manifests.
 
 ```sh
 git tag -a v2.0.0 -m "People Work marketplace v2.0.0"
 git push origin v2.0.0
 ```
 
-GitHub Actions validates the tagged commit, builds the OpenAI ZIP, and attaches
+Open the [workflow run](https://github.com/hedge-ops/plugins/actions/workflows/marketplace.yml)
+and review the tag and commit. Either designated reviewer, including the person
+who pushed the tag, can approve the `release` deployment. One approval is enough.
+
+After approval, GitHub Actions validates the commit, builds the OpenAI ZIP, and attaches
 it to the corresponding GitHub Release. To build and inspect the same package
 from a clean checkout at the tag, run these commands.
 
@@ -41,9 +46,8 @@ python3 scripts/package_openai.py /tmp/people-work-openai.zip --tag v2.0.0
 unzip -l /tmp/people-work-openai.zip
 ```
 
-To publish a release manually if the workflow is unavailable, run
-`gh release create v2.0.0 /tmp/people-work-openai.zip --verify-tag --generate-notes`
-after validating the tagged checkout and pushing its tag.
+If the workflow fails, fix the cause and rerun the job so publication goes
+through the same approval process.
 
 ## Directory submission sources
 
