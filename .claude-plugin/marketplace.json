@@ -7,9 +7,14 @@
   },
   "plugins": [
     {
-      "description": "This plugin connects Claude Code to your locally installed People Work application through its MCP server. Requires the People Work app installed on your computer with Agent Mode turned on.",
+      "description": "Connect your AI agent to your People Work workspace to review relationships, plan actions, and record outcomes.",
       "name": "people-work",
       "source": "./plugins/people-work"
+    },
+    {
+      "description": "Connect to the People Work app installed on this computer through its local MCP server. Requires the People Work CLI and Agent Mode.",
+      "name": "people-work-local",
+      "source": "./plugins/people-work-local"
     }
   ]
 }

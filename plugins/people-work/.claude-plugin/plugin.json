@@ -5,8 +5,7 @@
     "name": "Hedge-Ops Software, LLC.",
     "url": "https://people-work.io"
   },
-  "description": "This plugin connects Claude Code to your locally installed People Work application through its MCP server. Requires the People Work app installed on your computer with Agent Mode turned on.",
-  "displayName": "People Work",
+  "description": "Connect your AI agent to your People Work workspace to review relationships, plan actions, and record outcomes.",
   "homepage": "https://people-work.io",
   "keywords": [
     "relationships",
@@ -18,5 +17,8 @@
   "mcpServers": "./.mcp.json",
   "name": "people-work",
   "repository": "https://github.com/hedge-ops/plugins",
-  "version": "1.0.1"
+  "version": "2.0.0",
+  "displayName": "People Work",
+  "icon": "./assets/people-work-icon.png",
+  "privacyPolicyUrl": "https://people-work.io/privacy/"
 }

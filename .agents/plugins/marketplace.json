@@ -15,6 +15,18 @@
         "path": "./plugins/people-work",
         "source": "local"
       }
+    },
+    {
+      "category": "Productivity",
+      "name": "people-work-local",
+      "policy": {
+        "authentication": "ON_USE",
+        "installation": "AVAILABLE"
+      },
+      "source": {
+        "path": "./plugins/people-work-local",
+        "source": "local"
+      }
     }
   ]
 }

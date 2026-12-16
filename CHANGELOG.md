@@ -4,6 +4,13 @@ All notable changes to the People Work plugin are documented here. The plugin
 uses [Semantic Versioning](https://semver.org/) independently of the People Work
 application.
 
+## 2.0.0
+
+- Added the hosted People Work plugin for Codex and Claude Code.
+- Moved the local connection to People Work Local (`people-work-local`).
+- Added a reproducible OpenAI submission package and documented the Claude
+  submission source.
+
 ## 1.0.1 - 2026-08-30
 
 ### Changed
